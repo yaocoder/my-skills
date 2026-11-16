@@ -13,6 +13,7 @@
 | [project-docs-wiki](./skills/project-docs-wiki/) | 把仓库工程 Markdown 做成 Docs-as-Code 资料库（VitePress）：文档治理 → 策展侧栏 → 一键本地预览 → CI 构建；避免 GitHub Wiki/Notion 双真相源 |
 | [pptx-pipeline](./skills/pptx-pipeline/) | 代码化 PPT 生成流水线（python-pptx）：零内置视觉规范的方法论——项目现场定设计系统、原生形状画流程/架构/飞轮图、强制渲染逐页目检；含中性工具库（东亚字体 XML、图片 cover 裁剪、渲染回看管线）与画法速查 |
 | [a4-bilingual-onepager](./skills/a4-bilingual-onepager/) | 中英双语 A4 一页纸（HTML + Chrome 无头打印）：文案定稿 → 双页镜像模板 → 视觉设计四支柱（配色骨架/排版层级/流程图·架构图图示化/美观细节+等尺寸占位图）→ 高度预算防裁字 → 打印对比度守则（PDF 发虚排查）→ 预览标注迭代；含测高/预览验收/对比度审计三脚本与 design-playbook 设计手册 |
+| [solution-production](./skills/solution-production/) | 从一句话需求产出可交付方案四件套：Markdown 源文 → 正式排版 Word（SimHei/SimSun 字体统一并自动校验）→ 打印级 PDF → 设备配置与参考报价 Excel；含知识库/无知识库两种取证路径、分区架构法、10 条交付质检清单，以及 md→docx 与字体清洗两个脚本 |
 
 ## 安装（推荐：npx skills）
 
