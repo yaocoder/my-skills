@@ -121,3 +121,4 @@ PDF→PNG 统一用 `pypdfium2`（`pdf[i].render(scale=1.4).to_pil().save(...)`�
 - 生成 → 渲染 → 逐页挑错 → 修复 → 复验，至少一轮闭环；判断依据是渲染图，不是代码
 - 自检除禁用词 / 页数外，加关键术语与指标计数，例如 `assert blob.count("GB/T 28181") >= 5`
 - 条件允许时用子 agent 或他人的新鲜视角看渲染图；第一轮「零问题」通常意味着没看细
+- 渲染输出目录禁止用 `/tmp`：macOS PowerPoint 沙盒会弹「授予文件访问权限」；`render_check.py` 已自动改道到 PPT 同目录的 `pptx_qa/`

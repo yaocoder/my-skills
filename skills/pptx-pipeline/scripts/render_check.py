@@ -23,6 +23,21 @@ def log(msg):
     print(f"[render_check] {msg}")
 
 
+def safe_outdir(outdir, pptx):
+    """PowerPoint 沙盒不能只读访问 /tmp 目录，会自动弹「授予文件访问权限」。
+    若调用方把 --out 指向 /tmp，则改道到 PPT 同目录（或 ~/Documents）下的 qa 目录。
+    """
+    real = os.path.realpath(outdir)
+    if real == "/tmp" or real.startswith(("/tmp/", "/private/tmp/")):
+        base = os.path.dirname(os.path.abspath(pptx))
+        if os.path.realpath(base).startswith(("/tmp", "/private/tmp")):
+            base = os.path.expanduser("~/Documents")
+        new = os.path.abspath(os.path.join(base, "pptx_qa"))
+        log(f"输出目录位于 /tmp，会触发 PowerPoint 文件夹授权弹窗；已改道 -> {new}")
+        return new
+    return outdir
+
+
 # ---------- 后端 1: LibreOffice ----------
 def export_pdf_soffice(pptx, pdf):
     exe = shutil.which("soffice") or shutil.which("libreoffice")
@@ -135,7 +150,7 @@ def main():
     args = ap.parse_args()
 
     pptx = os.path.abspath(args.pptx)
-    outdir = os.path.abspath(args.out)
+    outdir = safe_outdir(os.path.abspath(args.out), pptx)
     os.makedirs(outdir, exist_ok=True)
     pdf = os.path.join(outdir, "deck.pdf")
 
