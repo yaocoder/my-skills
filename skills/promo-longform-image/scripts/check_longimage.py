@@ -3,8 +3,8 @@
 """宣传长图通用校验 / 导出。
 
 不依赖任何行业内容、固定章节数或第三方库：
-  python3 check_longimage.py --file 宣传长图.html --width 794
-  python3 check_longimage.py --file 宣传长图.html --width 794 --chapters 7 --png 长图@2x.png
+  python3 check_longimage.py --file onepager.html --width 794
+  python3 check_longimage.py --file onepager.html --width 794 --png 长图@2x.png
 
 默认只做校验，不产出文件；显式给 --png 才导出 2 倍高清图。
 """

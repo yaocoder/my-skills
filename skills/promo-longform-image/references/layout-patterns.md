@@ -156,6 +156,51 @@
   font-size:12px;font-weight:700;padding:9px 22px;border-radius:99px}
 ```
 
+## 12. 推荐产品清单 — 选型参考 / 型号与核心参数
+
+**触发条件**：用户提供正式产品清单（Excel / 型号表）且明确要求把「产品名称、型号、核心参数」
+作为推荐产品加入时使用。默认营销口径不写型号，条件见 `information-architecture.md` 第 9 节。
+
+```css
+.reco{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;margin-top:14px}
+.reco-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.reco-head .k{font-size:9.5px;color:var(--amber-text);font-weight:700;letter-spacing:.5px}
+.reco-head b{font-size:13px;color:var(--strong)}
+.reco-head .src{font-size:9px;color:var(--muted);white-space:nowrap}
+.reco-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reco-item{background:#fff;border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:8px;padding:12px 13px;min-width:0}
+.reco-item .name{display:block;font-size:12px;font-weight:700;color:var(--strong);line-height:1.45}
+.reco-item .model{display:inline-block;margin:7px 0;font-size:10px;color:var(--navy);
+  background:var(--tint);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.reco-item p{font-size:10px;color:var(--mid);line-height:1.6;margin:0}
+.reco-note{font-size:9px;color:var(--muted);margin-top:10px;line-height:1.5}
+```
+```html
+<div class="reco">
+  <div class="reco-head">
+    <div><span class="k">推荐产品</span><b>型号与核心参数</b></div>
+    <span class="src">来源：××产品清单 20261206</span>
+  </div>
+  <div class="reco-list">
+    <div class="reco-item"><span class="name">400 万对讲筒型网络摄像机（POE 版）</span>
+      <span class="model">JVS-BS104DM-HJ</span><p>核心参数原文…</p></div>
+    <!-- 3 款；2 / 4 / 6 款时改 2 列或 3×2，别留孤儿卡 -->
+  </div>
+  <div class="reco-note">仅作选型参考，不构成规格或供货承诺；产品图仅作形态示意。</div>
+</div>
+```
+
+要点：
+
+- 卡片三段式「名称 → 型号胶囊 → 参数」，参数照抄清单原文，不改写为已实现能力。
+- 型号用 `nowrap` 胶囊，卡片加 `min-width:0`；长型号串加 `overflow-wrap:anywhere` 防撑破。
+- 标准号 / 长数字别落在段落末尾：`HJ 1480—2026` 被折成孤字行是最常见的返工点，
+  把它移到句首并重新裁切局部复验（见 `build-and-qa.md` 第 6 节）。
+- 不写价格、数量、交期；来源与免责必须和型号同屏出现，别只放 Footer。
+- 与 PPT / Word 使用**完全相同的三列文本**，HTML 是唯一事实源。
+
 ## 通用易错点
 
 - 所有 `gap` 用同一个值族（8 / 10 / 12px），不要每个块自创间距。
