@@ -8,7 +8,7 @@
   （可参考 examples/minimal_deck.py 的做法与 reference.md 的历史项目示例）。
 
 提供：页面尺寸常量、字体声明、文本、矩形/细线/虚线箭头/箭头形状/chip/占位框、
-图片 cover 裁剪、生成后自检。
+图片 cover 裁剪、图上标题带（image_caption）、生成后自检。
 """
 import os
 from pptx import Presentation
@@ -198,6 +198,21 @@ def picture(slide, src, x, y, w, h, tmpdir="tmp_build", cover=True):
         name = os.path.basename(src).rsplit(".", 1)[0] + f"_{int(w*100)}x{int(h*100)}.jpg"
         src = img_cover(src, os.path.join(tmpdir, name), w, h)
     return slide.shapes.add_picture(src, Inches(x), Inches(y), Inches(w), Inches(h))
+
+
+def image_caption(slide, x, y, w, text, fill, tcolor,
+                  h=0.34, size=9.5, pad=0.10, align=PP_ALIGN.LEFT):
+    """图上标题带：先铺一条实色带再放文字，避免文字直接压在截图内容上而读不清。
+    调用顺序：必须在 picture() **之后**调用（z-order 即绘制顺序），色带才会盖在图片上。
+    fill / tcolor 由项目显式传入，本库不预设任何配色。"""
+    shp = rect(slide, x, y, w, h, fill=fill, line=None, rounded=True)
+    tf = shp.text_frame
+    tf.margin_left = tf.margin_right = Inches(pad)
+    tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    para(tf, text, size=size, color=tcolor, bold=True, font=None,
+         align=align, first=True, line=1.0)
+    return shp
 
 
 # ---------- 自检 ----------

@@ -76,6 +76,7 @@ python3 scripts/render_check.py 输出.pptx --out ./pages
 - 页面常用 16:9（13.333×7.5 in）；统一栅格：左右页边距一致、卡片列间距与坐标递增一致
 - 每页复用同一骨架函数（由项目脚本定义），保证眉题/标题/页脚/页码一致
 - 图片先用 PIL 中心裁剪（cover）到目标框比例再插入，杜绝拉伸
+- 图片上要叠标题/说明文字时，先铺实色标题带再放文字（`image_caption()`），禁止把文字直接打在深浅不一的截图上
 - 循环内所有 x/y 必须有显式递增语句；末列右边界 = 起点x + 列宽×n + 间距×(n-1) ≤ 内容宽
 
 **禁止做**
@@ -133,12 +134,13 @@ python3 scripts/render_check.py 输出.pptx --out ./pages
 | 图片变形 | 直接 add_picture 指定 w+h 而未先 cover 裁剪 |
 | 页角母题/装饰贴边或出血 | 圆心太靠边、半径大于圆心到边的距离；圆心内移并收小半径 |
 | 深色面板上白底产品图突兀 | 白底图直接贴深色底；先加一张白色圆角卡片垫底再放图 |
+| 图上标题与截图内容叠在一起、读不清 | 文字直接 `txbox` 打在图片上；在 `picture()` **之后**调用 `image_caption()` 铺一条实色标题带再放文字（色值由项目显式传入），标题带尺寸约 `w×0.34`，落在图片内左上或右上 |
 | 卡片下半页空荡 | 卡片高度按内容撑满；压缩高度，或补「交付物 / 指标」条 |
 | 环形母题被底部卡片压住 | 缩小环半径或上移圆心，使最下方节点落在卡片上沿之上 |
 
 ## 脚本用法
 
-- `scripts/pptx_kit.py`：**中性技术函数库**——页面尺寸常量、文本（含 `a:ea` XML 字体）、矩形/细线/虚线箭头/箭头形状/chip/占位框、图片 cover 裁剪、自检。内置**零色板、零字体预设**；使用前调用 `K.configure(cjk="…")` 声明项目字体，所有颜色由项目代码显式传参。
+- `scripts/pptx_kit.py`：**中性技术函数库**——页面尺寸常量、文本（含 `a:ea` XML 字体）、矩形/细线/虚线箭头/箭头形状/chip/占位框、图片 cover 裁剪、`image_caption()` 图上标题带、自检。内置**零色板、零字体预设**；使用前调用 `K.configure(cjk="…")` 声明项目字体，所有颜色由项目代码显式传参。
 - `scripts/render_check.py`：导出渲染管线，按优先级自动选后端：LibreOffice(soffice) → macOS PowerPoint(AppleScript) → qlmanage(仅封面)；再用 pypdfium2 把 PDF 逐页转 PNG。执行：`python3 scripts/render_check.py deck.pptx --out ./pages`。
 - `examples/minimal_deck.py`：最小可运行示例——**演示“项目自定设计系统 + 中性工具”的正确姿势**（本地色板常量 + 本地骨架函数 + configure），直接 `python3 minimal_deck.py` 验证环境。
 
