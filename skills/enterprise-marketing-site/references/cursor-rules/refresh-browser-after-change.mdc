@@ -1,0 +1,12 @@
+---
+description: 改完网站后只刷新约定的本机预览（默认 Cursor 内置浏览器）
+alwaysApply: true
+---
+
+# 改完自动刷新网页
+
+本站本机预览：`http://127.0.0.1:{{PREVIEW_PORT}}`（或 `localhost:{{PREVIEW_PORT}}`）。改完可见内容后，不要让用户手动刷新。
+
+1. 生产服务没有热更新时：改完先重新构建并在 **{{PREVIEW_PORT}}** 上启动，确认页面已返回新内容。
+2. **只刷新 Cursor 内置浏览器**（Simple Browser / 编辑器内嵌预览）里 URL 含 `{{PREVIEW_PORT}}` 的页。不要用系统自动化去强制刷新 Chrome、Safari、Edge、Arc 等外置浏览器。
+3. 若当时 Cursor 内没有打开该站点的预览页，说明已尝试、内置浏览器里没有可刷的页；**不要**因此去刷外置浏览器。

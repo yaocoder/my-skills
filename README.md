@@ -15,6 +15,7 @@
 | [a4-bilingual-onepager](./skills/a4-bilingual-onepager/) | 中英双语 A4 一页纸（HTML + Chrome 无头打印）：文案定稿 → 双页镜像模板 → 视觉设计四支柱（配色骨架/排版层级/流程图·架构图图示化/美观细节+等尺寸占位图）→ 高度预算防裁字 → 打印对比度守则（PDF 发虚排查）→ 预览标注迭代；含测高/预览验收/对比度审计三脚本与 design-playbook 设计手册 |
 | [solution-production](./skills/solution-production/) | 从一句话需求产出可交付方案四件套：Markdown 源文 → 正式排版 Word（SimHei/SimSun 字体统一并自动校验）→ 打印级 PDF → 设备配置与参考报价 Excel；含知识库/无知识库两种取证路径、分区架构法、10 条交付质检清单，以及 md→docx 与字体清洗两个脚本 |
 | [promo-longform-image](./skills/promo-longform-image/) | 单列连续营销宣传长图（HTML 同源 + Chrome 无头导出 2x PNG）：先定阅读动线与连续编号，再套设计令牌与 11 种图示化模式，最后跑静态/渲染校验、局部截图目检迭代；只固化 UI/UX 方法与工序，不绑定行业内容与章节数；含通用校验导出脚本及视觉系统/信息架构/模式库/QA 四份参考 |
+| [enterprise-marketing-site](./skills/enterprise-marketing-site/) | B2B/企业营销官网 playbook：品牌文案袋与色板、IA 锁定、瘦首页、方案包（specialty/feature 配置）、能力 vs 产品、能力专题 `#锚点`、双语 UI 截图、素材流水线、移动壳层、预览纪律、评审与回灌；站点私货只写目标仓 OPTIMIZATION_LOG |
 
 ## 安装（推荐：npx skills）
 
@@ -51,6 +52,7 @@
 | `ppt-content-designer` | PPT 内容与视觉策划 |
 | `uat-tester` | UAT 验收测试体系 |
 | `project-docs-wiki` | Docs-as-Code 资料库 |
+| `enterprise-marketing-site` | 企业营销官网 playbook / 填品牌做站 |
 
 ```bash
 # 全局：只装审计技能（不指定客户端 = 装到本机已检测到的客户端）
@@ -64,6 +66,7 @@ npx skills add yaocoder/my-skills -g -s general-engineering -y
 npx skills add yaocoder/my-skills -g -s ppt-content-designer -y
 npx skills add yaocoder/my-skills -g -s uat-tester -y
 npx skills add yaocoder/my-skills -g -s project-docs-wiki -y
+npx skills add yaocoder/my-skills -g -s enterprise-marketing-site -y
 
 # 项目级：只装 UAT（先 cd 到目标仓库根目录）
 npx skills add yaocoder/my-skills -s uat-tester -y
