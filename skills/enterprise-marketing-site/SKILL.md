@@ -12,6 +12,8 @@ description: >
   Agent/capability feature module, create an enterprise-site skill/template, or
   says「官网模板」「建站 playbook」「企业官网技能」「拷 playbook」「填品牌做站」
   「优化官网技能」「回灌 playbook」.
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # Enterprise Marketing Site

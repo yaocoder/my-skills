@@ -1,6 +1,8 @@
 ---
 name: pptx-pipeline
 description: Code-first builder of refined PowerPoint decks (.pptx) — per-project design system (extracted from content docs or user VI, never baked into the skill), native-shape architecture/flow diagrams, and a mandatory render-and-eyeball QA loop. Use when the user asks to 生成PPT / 做PPT / 制作幻灯片 / 把文档或大纲变成PPT, wants a polished non-generic deck, or needs 流程图·架构图·时间轴 drawn as editable shapes rather than images.
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # PPT Pipeline — 代码化 PPT 生成流水线（方法论，无内置视觉规范）

@@ -2,6 +2,8 @@
 name: general-engineering
 description: >-
   在 git 仓库内建立、整顿或对齐一套领域中立的软件工程承载面：目录骨架、文档 taxonomy 与索引、ADR、本地 start/stop、env 分层、CI guard、ops/deploy 契约、AGENTS.md、测试/制品/DoD 槽位、观测阶梯与审计包。当用户要按软件工程体系建项目、脚手架新仓、工程化落地、整顿已有仓库的文档/CI/部署、bootstrap monorepo、补工程底座、或把仓库对齐「需求-开发-测试-验收-发布-运营」价值流时必须使用。即使用户只说「按规范建个项目」「这个仓太乱帮我工程化一下」「先把工程体系搭起来」，也应触发。不要用于产品/业务架构方案、生产 GO/NO-GO 审计、只写一条 Cursor rule、或只创建 git remote。
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # General Engineering System

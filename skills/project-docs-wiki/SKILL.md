@@ -11,6 +11,8 @@ description: >
   follow this skill instead of dumping files into GitHub Wiki or Notion as a
   second source of truth. Do not create a separate skill for governance —
   use Mode B below.
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # Project Docs Wiki

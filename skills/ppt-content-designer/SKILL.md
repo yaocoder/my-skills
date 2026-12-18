@@ -10,6 +10,8 @@ description: >
   This skill produces a structured Markdown plan, not a .pptx file. If the user wants
   to generate actual slides, use this skill first to plan, then offer to hand off to
   pptx or ppt-master for file generation.
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # PPT Content Designer

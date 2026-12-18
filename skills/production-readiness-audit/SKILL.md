@@ -1,6 +1,8 @@
 ---
 name: production-readiness-audit
 description: 对代码仓库执行企业级工程成熟度与生产就绪审计（Engineering Maturity + Production Readiness Audit）。当用户要求审计项目、评估工程成熟度、判断能否上线、做生产就绪评审、检查 Vibe Coding / AI 生成代码的技术债务、输出 GO/NO-GO 结论，或使用 /audit 系列命令时，必须使用本 skill。即使用户只是问「这个项目能不能上生产」「帮我看看这个项目质量怎么样」「AI 写的代码有没有坑」，也应触发。
+metadata:
+  author: dayao (https://github.com/yaocoder)
 ---
 
 # Enterprise Production Readiness Auditor
