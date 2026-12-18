@@ -1,22 +1,23 @@
 ---
 name: solution-production
 description: >-
-  从一句话需求（行业 + 场景/客户）产出可交付的整套方案：中文 Markdown 源文、正式排版 Word、
-  打印级 PDF、设备配置与参考报价 Excel。覆盖检索知识库、组分区架构、写对客正文、生成文件、
-  渲染质检、回写知识库全链路。当用户说「做个方案 / 出个方案 / 写份方案」「客户方案」「外贸方案」
-  「项目方案」「售前方案」「把内容做成 Word/PDF」「配个设备清单/报价单」「方案要能直接发客户」
+  从一句话需求（行业 + 场景/客户）产出可交付的整套方案：Markdown 源文、
+  正式排版 Word（docx）、设备配置与参考报价 Excel。不生成 PDF；md 与 docx 一起保留在 output。
+  覆盖检索知识库、组分区架构、写对客正文、生成文件、字体质检、回写知识库全链路。
+  当用户说「做个方案 / 出个方案 / 写份方案」「客户方案」「外贸方案」
+  「项目方案」「售前方案」「把内容做成 Word」「配个设备清单/报价单」「方案要能直接发客户」
   时使用；即使用户只给了行业名（如「外贸建筑工地的方案」）也应主动走本流程，不要只回一段建议。
   只做选型口头咨询、不落文件时直接简短答复即可；做伙伴/大客户合作调研请用对应的调研类技能。
 ---
 
 # 通用方案生产
 
-这套流程解决的是「客户明天就要一份能发出去的方案」：从零散需求到 Markdown、Word、PDF、Excel 四件套，并且保证文件里不出现假型号、不出现内部黑话、排版不翻车。它在「建筑工地/外贸」项目上跑通过一轮，适用于任意行业。
+这套流程解决的是「客户明天就要一份能发出去的方案」：从零散需求到 Markdown、Word、Excel 等最终交付物，并且保证文件里不出现假型号、不出现内部黑话、排版不翻车。Markdown 源文与 docx 一起保留在 `output/<项目简称>/`，便于后续修改；不生成 PDF。它在「建筑工地/外贸」项目上跑通过一轮，适用于任意行业。
 
 **运行前提**
 
-- Python 3.9+，依赖 `python-docx`、`openpyxl`（报价表）、`PyMuPDF`（PDF 质检）
-- 导出 PDF 用 Microsoft Word（macOS 可用 AppleScript 自动化，脚本见下文）
+- Python 3.9+，依赖 `python-docx`、`openpyxl`（报价表）
+- 不生成 PDF；无需 Microsoft Word / AppleScript / PyMuPDF
 - 本技能自带 `scripts/md_to_docx.py` 与 `scripts/docx_style.py`，无需外部仓库
 
 **两种工作区**
@@ -28,7 +29,7 @@ description: >-
 
 ## 何时用 / 何时不用
 
-- 用：需要**落盘文件**——对客 Word/PDF、内部评审稿、报价清单 Excel、投标技术方案正文。
+- 用：需要**落盘文件**——对客 Word、内部评审稿、报价清单 Excel、投标技术方案正文；同时保留 md 源文，不生成 PDF。
 - 不用：用户只问「用什么设备合适」，一句话建议即可；合作调研、伙伴研判走调研类技能。
 
 ## 七条铁律（每条都对应一次真实翻车）
@@ -37,9 +38,9 @@ description: >-
 2. **价格只从目录取，并标口径。** 外贸用 `catalogs/overseas-pricelist/`（USD、FOB China、as_of），国内用 `catalogs/enterprise-product-library/`（CNY 面价）。永远写「参考价，正式报价须销售复核」——面价不等于合同价。
 3. **停产型号不许当新方案主推。** `status: eol` / `recommendable: false` 的 SKU 一律改推 `replaced_by`（例：`JVS-N510-YWS` → `JVS-N517-YDL`）。客户照着停产型号去比价，等于把单子送人。
 4. **客户文稿不出现内部信息。** 卡片 id、目录路径、as_of、catalog 名、「待人工确认」这种话术都不能出现；改写成「建议下一步与贵方确认」。
-5. **生成物只落 `output/<项目简称>/`。** 平铺在 `output/` 根目录会让下一个项目找不到、也会互相覆盖。
+5. **生成物只落 `output/<项目简称>/`，md 与 docx 同名成对保留。** 平铺在 `output/` 根目录会让下一个项目找不到、也会互相覆盖；`output/` 保留 md/docx/Excel/PPT/图片等最终交付物，不生成 PDF。
 6. **docx 字体固定 SimHei（标题）/ SimSun（正文），只走 `scripts/md_to_docx.py`。** 手工拼 python-docx 会继承默认模板的主题字体，导致标题里数字与中文不同字体（2026-11 真实事故），且很难事后发现。
-7. **交付前必须渲染检查。** docx 不转 PDF 就等于没检查：表格断行、表头丢失、字体混排、页数暴涨，只有在 PDF 里看得见。
+7. **交付前必须做字体与结构校验。** 以 `scripts/docx_style.py --check` 为准；本库不生成 PDF，不再依赖转 PDF 渲染检查。
 
 ## 工作流
 
@@ -80,15 +81,14 @@ description: >-
 
 每写一个能力，问一句「客户凭什么信」：能引用卡里的能力描述就引用，引用不到就降级为「建议确认」，不要写识别率、续航天数、并发数这类没有权威源的数字。
 
-### 第 3 步：写 Markdown 源文
+### 第 3 步：写 Markdown 源文（与 docx 一起保留）
 
-源文是唯一真相，docx/PDF 都是产物。命名：
+源文是唯一真相，docx 是产物；**md 与 docx 一起写入 `output/<项目简称>/`，不要写进 `tmp/`**，第 4 步转成 docx 后保留 md，便于后续修改。不生成 PDF。命名：
 
 ```
 output/<项目简称>/
-├── <方案名>（对客）.md
+├── <方案名>（对客）.md          # 源文，保留
 ├── <方案名>（对客）.docx
-├── <方案名>（对客）.pdf
 └── <方案名>设备配置与参考报价.xlsx
 ```
 
@@ -124,24 +124,9 @@ python3 scripts/md_to_docx.py "output/<项目>/<方案名>.md" \
   --header "公司名｜<方案名>"
 ```
 
-脚本会做封面、页眉页脚页码、表头深色、跨页重复表头、合计行合并、附录另起一页，并在保存后跑 `docx_style` 的清洗与校验——校验不过会直接报错，不会产出带混排字体的文件。
+脚本会做封面、页眉页脚页码、表头深色、跨页重复表头、合计行合并、附录另起一页，并在保存后跑 `docx_style` 的清洗与校验——校验不过会直接报错，不会产出带混排字体的文件。md 源文保留在 `output/<项目>/`，便于下次直接改。
 
-**PDF**：用 Word 导出（不要用第三方转换器，字体与分页会变）：
-
-```bash
-osascript <<'EOF'
-set p to POSIX file "<绝对路径>/方案.docx"
-set o to POSIX file "<绝对路径>/方案.pdf"
-tell application "Microsoft Word"
-  open p
-  set d to active document
-  save as d file name o file format format PDF
-  close d saving no
-end tell
-EOF
-```
-
-Word 有沙箱：路径必须在用户目录或已授权的临时目录，`/tmp` 会被拒绝。
+**不生成 PDF**；如用户确需打印版，由其在 Word 中自行另存，本技能不产出 PDF 文件。
 
 **Excel 报价**：`openpyxl` 生成，列固定为「型号 / 设备名称 / 用在哪里 / 数量 / 单价 USD / 小计 USD / 备注」，按前端、存储与平台、显示与解码、传输与配套分组，末尾「合计（参考）」+ 说明块：
 
@@ -154,9 +139,8 @@ Word 有沙箱：路径必须在用户目录或已授权的临时目录，`/tmp`
 
 ### 第 5 步：质检（逐条勾，别凭感觉）
 
+- [ ] `output/<项目>/` 下 md 与 docx 同名成对存在，无 PDF
 - [ ] `python3 scripts/docx_style.py <docx> --check` 输出 OK
-- [ ] PDF 字体统计只有 SimHei / SimSun（项目符号 SymbolMT、空格 ArialMT 属正常）
-- [ ] 同标题内字体唯一：`pymupdf` 读 `span["font"]` 抽查 2–3 个标题
 - [ ] 无孤儿表头（表头单独留在页底）、无跨页断裂的合计行
 - [ ] 正文型号 100% 能在 `catalogs/` grep 到；无 eol SKU
 - [ ] 数量自洽：正文「约 N 路」= 附录点位合计 = 存储测算路数 = Excel 数量
